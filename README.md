@@ -1,2 +1,26 @@
-# hanbali-legal-inference
-Source-aware legal inference and guarded precedence validation on the shared formal kernel.
+# Hanbali legal inference
+
+Evidence-qualified, profile-relative inference over the shared Hanbali kernel and existing Islamic Deontic Algebra (IDA). This repository separates provenance checks, candidate applicability, coverage and conflict resolution. It neither duplicates the algebra's ruling carrier nor computes an authoritative school ruling solely from an encoded candidate.
+
+## Staged semantics
+
+1. Bind an edition-specific witness to a proposed claim and interpretation profile.
+2. Check declared facts, sabab, shart and mani' in the adopted profile; retain unknown inputs.
+3. Check completeness independently from the absence of evidence; in worship, authorization must be explicit. Transactional default permission is a *conditional candidate*, not an override of established restrictions or an automatic valid contract.
+4. Keep all relevant conflicting narrations and their respective review statuses; do not collapse disagreement into legal invalidity.
+5. Apply a **reviewed profile-specific policy** only to appropriate candidates. Validate precedence graphs and evidence separately. Unknown or contested priority and malformed/cyclic policy must not produce a selected ruling.
+6. Return an evidence-bearing outcome (unresolved, selected or conflict). A selected output is conditional on the profile, evidence and coverage; it is not a fatwa.
+
+## Initial executable contract
+
+This repository ships a graph preflight and pure structural controls. Graph eligibility does not authorize its edges. No priority rule has yet been bound to a real Hanbali source; no resolution theorem or corpus closure is claimed.
+
+```sh
+python -m unittest discover -s tests -v
+```
+
+See [inference boundary](docs/inference-contract.md), [obligations](docs/obligations.md), [kernel](https://github.com/larsbx/hanbali-formal-kernel/tree/e3ab076964f3ce3f98ce5a7fe93c9cf5b276e09e), and [IDA](https://github.com/larsbx/usul-al-fiqh-deontic-circuits/tree/6df5be0b5d12bd36a0696a9052fc90b9b08e28e9).
+
+## Canonical upstream
+
+The [existing IDA implementation](https://github.com/larsbx/usul-al-fiqh-deontic-circuits/tree/6df5be0b5d12bd36a0696a9052fc90b9b08e28e9) is pinned in [upstream-lock.json](upstream-lock.json) at `6df5be0b5d12bd36a0696a9052fc90b9b08e28e9` (Lean 4.34.1). It already includes question-indexed judgments, source/derivation records, registry admission and Hadith modules. This repository adds a distinct research contract; it does not duplicate those definitions or claim independent Lean verification.

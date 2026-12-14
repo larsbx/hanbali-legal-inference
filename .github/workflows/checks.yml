@@ -1,13 +1,37 @@
 name: Structural controls
 on:
   push:
+    branches: [main]
   pull_request:
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
   preflight:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
-      - name: Python 3 standard-library controls
+        with:
+          persist-credentials: false
+      - name: Independent standard-library controls
         run: python3 -m unittest discover -s tests -v
+      - name: Install elan
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Cold build pinned shared interfaces
+        run: |
+          lean --version
+          lake build
+      - name: Strict native proof and oracle replay
+        run: |
+          set -euo pipefail
+          python3 generate_priority_replay.py --out build/priority/HanbaliPriorityReplay.lean
+          lake env lean -DwarningAsError=true build/priority/HanbaliPriorityReplay.lean | tee build/priority/lean-replay.log
+          python3 audit_priority.py --check-pins build/priority/lean-replay.log
+          cp lake-manifest.json build/priority/lake-manifest.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: finite-priority-native-replay
+          path: build/priority

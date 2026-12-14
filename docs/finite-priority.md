@@ -90,3 +90,17 @@ Tarjih/reconciliation and Dung comparison, and actual IDA admission and
 derivation correspondence. This structural module is a provisional research
 artifact. Final source and product authentication is deferred to the
 [Alpha gate](https://github.com/larsbx/hanbali-formalization/issues/2).
+
+## Coordinator handoff
+
+Five explicitly partial [worker reports](../evidence/inference-worker-reports.json)
+bind actual acquisition, interface extraction, structural model, mathematical
+proof and local replay artifacts to the exact coordinator plan. The combined
+[handoff receipt](../evidence/inference-worker-handoff.json) replays the two
+previous corpus and five previous ontology worker reports without altering
+their artifact bytes or receipt digests. Twelve candidate artifacts are now
+reported in that snapshot. Inference integration remains gated by the shared
+kernel replay prerequisite; the corpus model and provisional ontology
+integration remain runnable. No hosted acceptance or Alpha authorization is
+asserted. The worker revision descriptor refers to the implementation/evidence
+commit, not the subsequent record-only handoff commit.

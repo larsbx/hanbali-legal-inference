@@ -13,7 +13,7 @@ Evidence-qualified, profile-relative inference over the shared Hanbali kernel an
 
 ## Initial executable contract
 
-This repository ships a graph preflight and pure structural controls. Graph eligibility does not authorize its edges. No priority rule has yet been bound to a real Hanbali source; no resolution theorem or corpus closure is claimed.
+The [native finite scoped precedence model](docs/finite-priority.md) now implements and proves structural maximality, enumeration invariance, rank-certified existence, and withheld outcomes for incomplete scope/evidence. Graph eligibility does not authorize its edges. No priority rule has been bound to a real Hanbali source or admitted judgment; doctrinal resolution and corpus closure remain open.
 
 ```sh
 python -m unittest discover -s tests -v

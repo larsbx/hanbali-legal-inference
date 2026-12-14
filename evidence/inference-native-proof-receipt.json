@@ -1,0 +1,143 @@
+{
+  "schemaVersion": 1,
+  "upstreamRevision": "6df5be0b5d12bd36a0696a9052fc90b9b08e28e9",
+  "sharedKernelRevision": "e3ab076964f3ce3f98ce5a7fe93c9cf5b276e09e",
+  "leanVersion": "4.34.1",
+  "leanCommit": "5045d0056413266e57c625dcd7c365b10e377c52",
+  "sourceIdentities": {
+    "formal/lean/Usul/FiniteGrounded.lean": {
+      "gitBlob": "ff4b8a315f7f6dd0f93ede98002577c633c41104",
+      "sha256": "f31920f74a94431c8af63dd50ba4407270d6a888ba42dc5bc1a958cfc2ed5ea2",
+      "bytes": 8072
+    },
+    "formal/lean/Usul/IDA.lean": {
+      "gitBlob": "e660d5c62dc4cda4241ea8625901ac0b86dad62d",
+      "sha256": "34857628650750057370b9bd2868516b145a3270dabb00ba990d9c8026f896cd",
+      "bytes": 32969
+    },
+    "formal/lean/Usul/Taarud.lean": {
+      "gitBlob": "18e645aa1a7fa30b64b9727f2dc0e3d0212dba30",
+      "sha256": "ae683a694167827f171ecf5e31f4e3573a476b29b6ee19c1aa999ee1822735dc",
+      "bytes": 1442
+    },
+    "formal/lean/Usul/Tarjih.lean": {
+      "gitBlob": "d3462b37d719042cb36609d6847523075cf287af",
+      "sha256": "73ec59884ef5029e941d64cd975fb4f0070b6c64558f573c2663c3353808940b",
+      "bytes": 19165
+    },
+    "formal/lean/Usul/Typing/IDAAdmission.lean": {
+      "gitBlob": "ce27efc23813c36de10d79de251c0ff0155b6eda",
+      "sha256": "a1d09f5902d88061021001728fedab8f00bbb95b4686a70380c4993a9d6142be",
+      "bytes": 14290
+    },
+    "formal/lean/Usul/Typing/IDADerivation.lean": {
+      "gitBlob": "dad9f0d0862f9b9951d1eb762780b73c4746c6e4",
+      "sha256": "46ca183780797b36608ec93ee8376480323345ba8905b34d4c663983e814a129",
+      "bytes": 29804
+    },
+    "formal/lean/Usul/Typing/IDAJudgment.lean": {
+      "gitBlob": "b81ae7bda96e82d1cc6ecc165a421062ed9ac9ab",
+      "sha256": "89493d0141f87cebd00d9c83feff9456d7edb7da88e19662917ac77ba13fbf1a",
+      "bytes": 30457
+    },
+    "kernel/HanbaliFormalKernel.lean": {
+      "gitBlob": "7ebf33e4136284d48ce83a89998a379a4503742d",
+      "sha256": "8164927d515815acede016a9d8cb20e4dd7a8b7dd7cbd69e40a02819409b143f",
+      "bytes": 10125
+    }
+  },
+  "method": "actual local strict replay against staged exact kernel and canonical IDA source imports; not a fresh hosted Git checkout",
+  "modelSha256": "5cf80aca3eac0cd2165e9fb290d360ae115fe88dddc3b25653fe1bf254e57757",
+  "scopedControlsSha256": "032be8c3f2ba2d9b06fefad442e6485ed149749fa9f2b7af080421a1a274145e",
+  "generatedReplaySha256": "29c51bc394274a2d3bcf2a8650f01e8fa1cccbed2700c24efa68736c5fdceece",
+  "rawReplaySha256": "312f3b006d6c97bcf1b189822a7121e6804d4498621f01769dea3e571fbe9daa",
+  "theorems": {
+    "Hanbali.LegalInference.maximal_mem_iff": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Hanbali.LegalInference.maximal_incomparable": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Hanbali.LegalInference.maximal_perm": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Hanbali.LegalInference.unique_maximal_perm": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Hanbali.LegalInference.exists_min_rank": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Hanbali.LegalInference.maximal_exists_of_rank": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Hanbali.LegalInference.walk_rank": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Hanbali.LegalInference.rank_excludes_cycle": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Hanbali.LegalInference.classify_unique_iff": [
+      "propext"
+    ],
+    "Hanbali.LegalInference.graph_unique_exact": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Hanbali.LegalInference.graph_unique_iff": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Hanbali.LegalInference.graph_unique_perm": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Hanbali.LegalInference.report_retains_input": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Hanbali.LegalInference.unique_requires_checked_carrier": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Hanbali.LegalInference.incomplete_withheld": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Hanbali.LegalInference.out_of_scope_withheld": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Hanbali.LegalInference.evidence_withheld": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "kernelCheck": "pass",
+  "pythonTests": {
+    "passed": 12,
+    "failed": 0
+  },
+  "finiteComparisons": {
+    "allDirectedThreeVertexGraphs": 512,
+    "loopFreePermutations": 384,
+    "inducedSubsets": 512,
+    "adversarial": 8,
+    "scopedSynthetic": 26,
+    "total": 1442
+  },
+  "boundaries": [
+    "Only finite structural precedence and candidate identifiers, not actual Tarjih/Dung equivalence or IDA judgment admission.",
+    "Coverage and evidence-status inputs are externally supplied conditional labels; no actual authentication.",
+    "Bounded positive-walk checker identifies actual cycles in controls; universal rank incompatibility proved, full cycle-detection completeness not claimed."
+  ],
+  "hostedReplay": "pending",
+  "releaseAuthorized": false
+}

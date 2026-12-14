@@ -1,0 +1,69 @@
+{
+  "planDigest": "c769097c5ead45dbd53b8c2523467253afcf1a2bedb63b026410afc64e6747bf",
+  "jobs": [
+    {
+      "jobId": "hanbali-legal-inference:acquire",
+      "result": "partial",
+      "revision": "bc46c4fcb95c0029049802d6cff97a8919df108b",
+      "artifact": "evidence/inference-worker-acquire.json",
+      "sha256": "70d616c67d1ca8fde9e0f58127fefdba80ff3fb3aaaf4aba8017b95de95a7b3d",
+      "dependencyReceipts": {},
+      "limitations": [
+        "Pinned source identity verified, hosted checkout pending; no historical authentication."
+      ]
+    },
+    {
+      "jobId": "hanbali-legal-inference:extract",
+      "result": "partial",
+      "revision": "bc46c4fcb95c0029049802d6cff97a8919df108b",
+      "artifact": "evidence/inference-worker-extract.json",
+      "sha256": "d9409f9d40550918473227df47e72da5f6411adf5e726eb84c6ea6a72335a85b",
+      "dependencyReceipts": {
+        "hanbali-legal-inference:acquire": "865363e626fb28540db0e0b22d8f055dffee87b599d5fbd523d07b3df5c4c5a2"
+      },
+      "limitations": [
+        "Canonical interface analysis only; no primary legal source reading or actual rule entitlement."
+      ]
+    },
+    {
+      "jobId": "hanbali-legal-inference:model",
+      "result": "partial",
+      "revision": "bc46c4fcb95c0029049802d6cff97a8919df108b",
+      "artifact": "evidence/inference-worker-model.json",
+      "sha256": "eefe17660ba74739c1c10742fc017a6a158695f25807d75533b38e9165e29e7e",
+      "dependencyReceipts": {
+        "hanbali-legal-inference:extract": "8228fb8ba4ca0b189db172a07e3993b903f1231b681109e0150f3334bd73e243"
+      },
+      "limitations": [
+        "Structural finite graph/conditional evidence labels only; actual precedence policy and completeness/authority remain unestablished."
+      ]
+    },
+    {
+      "jobId": "hanbali-legal-inference:prove",
+      "result": "partial",
+      "revision": "bc46c4fcb95c0029049802d6cff97a8919df108b",
+      "artifact": "evidence/inference-native-proof-receipt.json",
+      "sha256": "a5100193dd344400cc328fa834bebda28ee8a0a07627afc3b44c2b0c980430d5",
+      "dependencyReceipts": {
+        "hanbali-legal-inference:model": "810fb27e5dbd413217582673174c644119f653a9d5ab65075da1d2650376aabe"
+      },
+      "limitations": [
+        "17 checked structural endpoints; no general correspondence to Tarjih, Dung, reconciliation or actual IDA admission; full bounded detector completeness remains open."
+      ]
+    },
+    {
+      "jobId": "hanbali-legal-inference:replay",
+      "result": "partial",
+      "revision": "bc46c4fcb95c0029049802d6cff97a8919df108b",
+      "artifact": "evidence/inference-local-lean-replay.log",
+      "sha256": "312f3b006d6c97bcf1b189822a7121e6804d4498621f01769dea3e571fbe9daa",
+      "dependencyReceipts": {
+        "hanbali-legal-inference:prove": "5434d1285e639cc5f8211233b69b9e267031a59e9fbb719196076f52c1636764"
+      },
+      "limitations": [
+        "Local copied-pin Lean replay: 1416 independent graph and 26 scoped synthetic checks, 12 Python tests.",
+        "Clean hosted exact Git dependency replay pending."
+      ]
+    }
+  ]
+}

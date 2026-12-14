@@ -1,0 +1,19 @@
+{
+  "jobId": "hanbali-legal-inference:model",
+  "workerRevisionDescriptor": "bc46c4fcb95c0029049802d6cff97a8919df108b",
+  "modelSha256": "5cf80aca3eac0cd2165e9fb290d360ae115fe88dddc3b25653fe1bf254e57757",
+  "candidateCarrier": "actual upstream Derivation.Premise wrapped in existing kernel Candidate and exact ScopeKey",
+  "relation": "explicit finite transitive higher/lower relation with rank witness; no implicit closure or ranking tie-break",
+  "statuses": [
+    "malformed",
+    "cyclic",
+    "incomplete",
+    "outOfScope",
+    "withheld",
+    "empty",
+    "uniqueMaximal",
+    "incomparableMaxima"
+  ],
+  "scope": "candidate identifiers only; retain all inputs; actual source admissibility and authority separate",
+  "releaseAuthorized": false
+}

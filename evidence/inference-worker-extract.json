@@ -1,0 +1,19 @@
+{
+  "jobId": "hanbali-legal-inference:extract",
+  "workerRevisionDescriptor": "bc46c4fcb95c0029049802d6cff97a8919df108b",
+  "candidateInterfaces": {
+    "Usul.IDA.Derivation.Premise": "full raw record and question identity",
+    "Usul.IDA.Derivation.ScopeKey": "questionId, questionCode, Judgment.Scope",
+    "Hanbali.Candidate": "value/source/editorial status kept",
+    "Hanbali.Coverage": "external finite coverage assumption",
+    "Hanbali.GuardState": "satisfied/unknown/blocked"
+  },
+  "referenceOnly": [
+    "Usul.FiniteGrounded",
+    "Usul.Tarjih",
+    "Usul.Taarud",
+    "Usul.Typing.IDAAdmission"
+  ],
+  "sourceCorrespondence": "unreviewed",
+  "scope": "structural interface analysis, not juristic interpretation or extraction from primary texts"
+}

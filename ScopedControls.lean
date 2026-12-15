@@ -41,6 +41,9 @@ def good : Input :=
 def withEdges (i : Input) (edges : List Edge) : Input :=
   { i with edges := edges, coverage := coverageFor i.expectedIds edges }
 
+def emptyInput : Input :=
+  ⟨key, 1, [], [], [], coverageFor [] [], scopeReceipt⟩
+
 #guard decide (decidePriority good = .uniqueMaximal 0)
 #guard decide (decidePriority {good with rows := [row 1 1, row 0 0]} = .uniqueMaximal 0)
 #guard decide (decidePriority (withEdges good []) = .incomparableMaxima [0,1])
@@ -72,8 +75,7 @@ def withEdges (i : Input) (edges : List Edge) : Input :=
 #guard decide (decidePriority {good with edges := [{edge 0 1 with key := {key with scope := {s with profileVersion := 2}}}]} = .outOfScope)
 #guard decide (decidePriority {good with rows := [⟨0,0,⟨premise s 4 36,src,.attested⟩,.satisfied⟩,row 1 1]} = .outOfScope)
 #guard decide (decidePriority {good with rows := [⟨0,0,⟨premise {s with time := 99} 0 31,src,.attested⟩,.satisfied⟩,row 1 1]} = .outOfScope)
-#guard decide (decidePriority {good with rows := [], edges := [], expectedIds := [],
-  coverage := coverageFor [] []} = .empty)
+#guard decide (decidePriority emptyInput = .empty)
 
 #eval "scoped-priority-replay: 30 synthetic scope, evidence, receipt, omission and graph controls"
 end Hanbali.LegalInference.Synthetic

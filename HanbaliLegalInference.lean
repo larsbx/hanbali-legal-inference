@@ -253,7 +253,8 @@ structure Input where
   expectedIds : List Nat
   rows : List Row
   edges : List Edge
-  coverage : Hanbali.Coverage
+  coverage : Hanbali.FiniteCoverageReceipt Nat Pair
+  scope : Hanbali.ScopeClassificationReceipt
 
 def Input.ids (i : Input) : List Nat := i.rows.map Row.id
 def Input.pairs (i : Input) : List Pair := i.edges.map fun e => (e.higher, e.lower)
@@ -261,6 +262,7 @@ def Input.rank (i : Input) (a : Nat) : Nat :=
   ((i.rows.find? fun r => r.id == a).map Row.rank).getD 0
 
 def ScopeBound (i : Input) : Prop :=
+  Hanbali.verifiedDomain i.scope = some i.key.scope.domain ∧
   (∀ row ∈ i.rows, row.candidate.value.key = i.key) ∧
   ∀ edge ∈ i.edges, edge.key = i.key ∧ edge.policyVersion = i.policyVersion
 
@@ -271,7 +273,10 @@ instance (i : Input) : Decidable (ScopeBound i) := by
 /-- Exact agreement with the supplied finite inventory. This cannot prove
     that its supplier captured every relevant historical alternative. -/
 def Complete (i : Input) : Prop :=
-  i.coverage = .certified ∧ i.expectedIds.Nodup ∧
+  Hanbali.verifyCoverage i.coverage = .certified ∧
+  i.coverage.declaredRules = i.expectedIds ∧
+  i.coverage.declaredExceptions = i.pairs ∧
+  i.expectedIds.Nodup ∧
   (∀ a ∈ i.ids, a ∈ i.expectedIds) ∧ (∀ a ∈ i.expectedIds, a ∈ i.ids)
 
 instance (i : Input) : Decidable (Complete i) := by
@@ -335,6 +340,16 @@ theorem unique_requires_checked_carrier {i : Input} {a : Nat}
       · simp [decidePriority, hp, hs, hc] at h
     · simp [decidePriority, hp, hs] at h
 
+theorem unique_requires_valid_receipts {i : Input} {a : Nat}
+    (h : decidePriority i = .uniqueMaximal a) :
+    i.coverage.Valid ∧ i.scope.Valid := by
+  have checked := unique_requires_checked_carrier h
+  constructor
+  · exact (Hanbali.verifyCoverage_certified_iff i.coverage).mp checked.2.2.1.1
+  · apply (Hanbali.verifiedDomain_ne_none_iff i.scope).mp
+    rw [checked.2.1.1]
+    simp
+
 theorem incomplete_withheld (i : Input) (hc : ¬ Complete i) (a : Nat) :
     decidePriority i ≠ .uniqueMaximal a := by
   intro h
@@ -364,6 +379,7 @@ theorem evidence_withheld (i : Input) (he : ¬ EvidenceReady i) (a : Nat) :
 #print axioms graph_unique_perm
 #print axioms report_retains_input
 #print axioms unique_requires_checked_carrier
+#print axioms unique_requires_valid_receipts
 #print axioms incomplete_withheld
 #print axioms out_of_scope_withheld
 #print axioms evidence_withheld

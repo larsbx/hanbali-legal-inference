@@ -9,13 +9,13 @@ EXPECTED = {"Hanbali.LegalInference." + n for n in (
     "maximal_mem_iff","maximal_incomparable","maximal_perm","unique_maximal_perm",
     "exists_min_rank","maximal_exists_of_rank","walk_rank","rank_excludes_cycle",
     "classify_unique_iff","graph_unique_exact","graph_unique_iff","graph_unique_perm",
-    "report_retains_input","unique_requires_checked_carrier","incomplete_withheld",
+    "report_retains_input","unique_requires_checked_carrier","unique_requires_valid_receipts","incomplete_withheld",
     "out_of_scope_withheld","evidence_withheld")}
 MARKERS = (
-    '"scoped-priority-replay: 26 synthetic scope, evidence, omission and graph controls"',
+    '"scoped-priority-replay: 30 synthetic scope, evidence, receipt, omission and graph controls"',
     '"priority-oracle-replay: 1416 graph comparisons (512 all, 384 permutation, 512 induced, 8 adversarial)"',
 )
-PINS = {"hanbaliFormalKernel":"e3ab076964f3ce3f98ce5a7fe93c9cf5b276e09e",
+PINS = {"hanbaliFormalKernel":"c73899225dca4ec35b4cb03d350786a784b4dc36",
         "usul":"6df5be0b5d12bd36a0696a9052fc90b9b08e28e9"}
 RECEIPT = re.compile(r"^'([^']+)' (?:does not depend on any axioms|depends on axioms: \[([^\]]*)\])$",re.MULTILINE)
 
@@ -57,4 +57,4 @@ if __name__=="__main__":
     else:
         raise SystemExit("usage: audit_priority.py [--check-pins] replay.log")
     audit(Path(log).read_text())
-    print("Audited 17 scoped theorem endpoints; 1416 graph and 26 scoped fixture checks")
+    print("Audited 18 scoped theorem endpoints; 1416 graph and 30 scoped fixture checks")

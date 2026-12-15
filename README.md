@@ -13,13 +13,13 @@ Evidence-qualified, profile-relative inference over the shared Hanbali kernel an
 
 ## Initial executable contract
 
-The [native finite scoped precedence model](docs/finite-priority.md) now implements and proves structural maximality, enumeration invariance, rank-certified existence, and withheld outcomes for incomplete scope/evidence. Graph eligibility does not authorize its edges. No priority rule has been bound to a real Hanbali source or admitted judgment; doctrinal resolution and corpus closure remain open.
+The [native finite scoped precedence model](docs/finite-priority.md) now implements and proves structural maximality, enumeration invariance, rank-certified existence, and withheld outcomes for incomplete scope/evidence. Candidate selection is additionally gated by the shared kernel's versioned finite-coverage and scope-classification receipts; declared/replayed candidate and policy-edge inventories must match exactly. Graph eligibility does not authorize its edges. No priority rule has been bound to a real Hanbali source or admitted judgment; doctrinal resolution and corpus closure remain open.
 
 ```sh
 python -m unittest discover -s tests -v
 ```
 
-See [inference boundary](docs/inference-contract.md), [obligations](docs/obligations.md), [kernel](https://github.com/larsbx/hanbali-formal-kernel/tree/e3ab076964f3ce3f98ce5a7fe93c9cf5b276e09e), and [IDA](https://github.com/larsbx/usul-al-fiqh-deontic-circuits/tree/6df5be0b5d12bd36a0696a9052fc90b9b08e28e9).
+See [inference boundary](docs/inference-contract.md), [obligations](docs/obligations.md), [kernel](https://github.com/larsbx/hanbali-formal-kernel/tree/c73899225dca4ec35b4cb03d350786a784b4dc36), and [IDA](https://github.com/larsbx/usul-al-fiqh-deontic-circuits/tree/6df5be0b5d12bd36a0696a9052fc90b9b08e28e9).
 
 ## Canonical upstream
 

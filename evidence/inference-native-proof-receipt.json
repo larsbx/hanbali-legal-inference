@@ -139,5 +139,8 @@
     "Bounded positive-walk checker identifies actual cycles in controls; universal rank incompatibility proved, full cycle-detection completeness not claimed."
   ],
   "hostedReplay": "pending",
-  "releaseAuthorized": false
+  "releaseAuthorized": false,
+  "repositoryRevision": "1800feb5eee1f3b501ae7a683d298df8e91882c3",
+  "status": "historical-snapshot-superseded-by-kernel-pin-advance",
+  "followup": "Fresh exact-head hosted receipt required for receipt-gated model."
 }
